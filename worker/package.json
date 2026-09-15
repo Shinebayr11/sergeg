@@ -1,0 +1,19 @@
+{
+  "name": "sergeg-worker",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev --test-scheduled --ip 0.0.0.0",
+    "deploy": "wrangler deploy",
+    "db:local": "wrangler d1 execute sergeg --local --file=./schema.sql",
+    "db:remote": "wrangler d1 execute sergeg --remote --file=./schema.sql",
+    "typecheck": "tsc --noEmit",
+    "seed": "node tool/seed.mjs",
+    "reset": "npm run db:local && npm run seed"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260911.1",
+    "typescript": "^5.7.0",
+    "wrangler": "^4.0.0"
+  }
+}

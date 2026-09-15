@@ -1,0 +1,79 @@
+/* Сэргэгийн нийтлэг загвар. Өнгө нь гэрэл/харанхуй хоёуланд тохирно. */
+
+:root {
+  color-scheme: light;
+  --plane:      #f9f9f7;
+  --surface:    #fcfcfb;
+  --ink:        #0b0b0b;
+  --ink-2:      #52514e;
+  --muted:      #898781;
+  --grid:       #e1e0d9;
+  --baseline:   #c3c2b7;
+  --border:     rgba(11,11,11,0.10);
+  --bar:        #2a78d6;
+  --bar-track:  #e1e0d9;
+  --critical:   #d03b3b;
+  --good:       #0ca30c;
+  --warning:    #fab219;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --plane:     #0d0d0d;
+    --surface:   #1a1a19;
+    --ink:       #ffffff;
+    --ink-2:     #c3c2b7;
+    --muted:     #898781;
+    --grid:      #2c2c2a;
+    --baseline:  #383835;
+    --border:    rgba(255,255,255,0.10);
+    --bar:       #3987e5;
+    --bar-track: #2c2c2a;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--plane);
+  color: var(--ink);
+  font: 400 15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+
+header { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between; margin-bottom: 24px; }
+h1 { font-size: 22px; font-weight: 500; margin: 0; }
+h2 { font-size: 16px; font-weight: 500; margin: 0 0 4px; }
+.controls { display: flex; gap: 8px; align-items: center; }
+
+select, button {
+  font: inherit; font-size: 14px; padding: 6px 12px;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--border); border-radius: 8px;
+}
+button { cursor: pointer; }
+button:hover { border-color: var(--baseline); }
+button[disabled] { opacity: .5; cursor: default; }
+
+a { color: var(--bar); }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px; margin-bottom: 16px;
+}
+.hint { color: var(--ink-2); font-size: 13px; margin: 0 0 20px; }
+.hooson-medee { color: var(--muted); font-size: 14px; padding: 8px 0; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.tile-ner { color: var(--ink-2); font-size: 13px; }
+.tile-utga { font-size: 28px; font-weight: 500; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.tile-utga.anhaaral { color: var(--critical); }
+.tile-utga.zugeer { color: var(--good); }
+.tile-tail { color: var(--muted); font-size: 12px; }
+
+.mur { display: grid; grid-template-columns: minmax(120px, 200px) 1fr 44px; gap: 12px; align-items: center; margin-bottom: 8px; }
+.mur-ner { font-size: 14px; color: var(--ink-2); }
+.zurvas { height: 12px; background: var(--bar-track); border-radius: 4px; overflow: hidden; }
+.duurgelt { height: 100%; background: var(--bar); border-radius: 4px; }
+.mur-too { font-size: 14px; text-align: right; font-variant-numeric: tabular-nums; }

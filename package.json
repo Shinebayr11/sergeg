@@ -1,0 +1,16 @@
+{
+  "name": "sergeg",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Жолоочийн ядаргааг илрүүлж, хэв маягийг харуулах систем",
+  "scripts": {
+    "setup": "npm --prefix worker install && npm --prefix worker run db:local",
+    "dev": "npm --prefix worker run dev",
+    "deploy": "npm --prefix worker run deploy",
+    "db:local": "npm --prefix worker run db:local",
+    "db:remote": "npm --prefix worker run db:remote",
+    "typecheck": "npm --prefix worker run typecheck",
+    "seed": "npm --prefix worker run seed",
+    "reset": "npm --prefix worker run reset"
+  }
+}
