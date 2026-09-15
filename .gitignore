@@ -4,3 +4,11 @@ node_modules/
 .DS_Store
 dist/
 *.log
+
+# Xcode
+ios/Sergeg/
+!ios/Sergeg/Sergeg.xcodeproj
+xcuserdata/
+*.xcworkspace/xcuserdata/
+DerivedData/
+build/
