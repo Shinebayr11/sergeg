@@ -1,0 +1,38 @@
+/* Самбарын загвар — хуучин worker/public/index.html-ээс хэвээр. */
+.chart-wrap { position: relative; }
+.chart {
+  position: relative; display: flex; align-items: flex-end; gap: 2px;
+  height: 200px; border-bottom: 1px solid var(--baseline);
+}
+.shugam { position: absolute; left: 0; right: 0; border-top: 1px solid var(--grid); }
+.uur { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; position: relative; cursor: default; }
+.uur:focus-visible { outline: 2px solid var(--bar); outline-offset: 1px; }
+.bagana { background: var(--bar); border-radius: 4px 4px 0 0; min-height: 0; transition: opacity .12s; }
+.uur:hover .bagana { opacity: .78; }
+.uur.hooson::after { content: ""; display: block; height: 2px; background: var(--bar-track); border-radius: 2px; }
+.uur.erdsel .bagana { background: var(--critical); }
+.shosh {
+  position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+  font-size: 12px; font-weight: 500; color: var(--critical);
+  font-variant-numeric: tabular-nums;
+}
+.tenhleg { display: flex; gap: 2px; margin-top: 6px; }
+.tenhleg span { flex: 1; text-align: center; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.tailbar { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; font-size: 12px; color: var(--ink-2); }
+.tailbar i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+.ololt { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--grid); }
+.ololt:last-child { border-bottom: none; padding-bottom: 0; }
+.ololt-tsag { font-size: 20px; font-weight: 500; color: var(--critical); font-variant-numeric: tabular-nums; min-width: 72px; }
+.ololt-tail { font-size: 14px; color: var(--ink-2); }
+
+.tip {
+  position: fixed; z-index: 10; pointer-events: none;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 10px; font-size: 13px; line-height: 1.45;
+  box-shadow: 0 2px 12px rgba(0,0,0,.12);
+}
+.tip b { font-weight: 500; }
+.samb-aldaa { color: var(--critical); font-size: 14px; margin: 0 0 16px; }

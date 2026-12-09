@@ -5,9 +5,14 @@
   "compatibility_date": "2026-09-01",
   "observability": { "enabled": true },
 
-  // Самбарын статик файлууд. Тохирох зам олдвол эндээс, эс бөгөөс
-  // хүсэлт Worker руу дамжина (/api/... бүгд Worker дээр).
-  "assets": { "directory": "./public" },
+  // PWA (app/ дотор Vite-ээр бүтээгдэж worker/dist руу гарна).
+  // /api/* ба /health эхлээд Worker руу, бусад зам статик файлаас;
+  // олдохгүй зам (жишээ нь /samb) нь SPA-ийн index.html руу очно.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/health"]
+  },
 
   "d1_databases": [
     {
